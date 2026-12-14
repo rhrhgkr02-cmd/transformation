@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="docTitle">책 읽기 — 교실 서가</title>
+<style>
+  :root{
+    --teal-1:#0E7C7B;
+    --teal-2:#0A5E5F;
+    --teal-3:#063F41;
+    --cream:#FBF7EE;
+    --ink:#2A2622;
+    --muted:#7A6F63;
+    --gold:#E9D9A6;
+    --pw:420px;      /* page width  */
+    --ph:620px;      /* page height */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(ellipse at top,#1d8f8d 0%,var(--teal-2) 55%,var(--teal-3) 100%);
+    font-family:"Noto Serif KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;user-select:none;
+  }
+
+  /* ---------- stage (scaled to fit the viewport) ---------- */
+  #wrap{position:relative}
+  #stage{
+    width:calc(var(--pw) * 2);
+    height:var(--ph);
+    position:absolute;left:0;top:0;
+    transform-origin:top left;
+    perspective:2200px;
+  }
+  .book{
+    position:absolute;inset:0;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    border-radius:4px;
+  }
+  .half{
+    position:absolute;top:0;width:var(--pw);height:var(--ph);
+    background:var(--cream);
+    overflow:hidden;
+  }
+  .half.left{left:0;border-radius:4px 0 0 4px;
+    background:linear-gradient(90deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%);}
+  .half.right{left:var(--pw);border-radius:0 4px 4px 0;
+    background:linear-gradient(270deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%);}
+  .half::after{ /* spine shadow */
+    content:"";position:absolute;top:0;bottom:0;width:38px;pointer-events:none;
+  }
+  .half.left::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.14),transparent)}
+  .half.right::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent)}
+
+  .leaf{
+    position:absolute;top:0;width:var(--pw);height:var(--ph);
+    transform-style:preserve-3d;
+    z-index:5;pointer-events:none;
+  }
+  .leaf.fwd{left:var(--pw);transform-origin:left center}
+  .leaf.bwd{left:0;transform-origin:right center}
+  .face{
+    position:absolute;inset:0;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--cream);overflow:hidden;
+  }
+  .face.back{transform:rotateY(180deg)}
+  .face.front{box-shadow:inset 0 0 0 0 transparent}
+  .leaf.fwd .face.front{background:linear-gradient(270deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%)}
+  .leaf.fwd .face.back{background:linear-gradient(90deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%)}
+  .leaf.bwd .face.front{background:linear-gradient(90deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%)}
+  .leaf.bwd .face.back{background:linear-gradient(270deg,#efe7d6 0%,var(--cream) 12%,var(--cream) 100%)}
+
+  /* ---------- page content ---------- */
+  .content{
+    position:absolute;left:44px;right:40px;top:54px;bottom:62px;
+    font-size:16px;line-height:1.85;letter-spacing:-.2px;
+    word-break:keep-all;
+  }
+  .folio{
+    position:absolute;bottom:22px;left:0;right:0;text-align:center;
+    font-size:12px;color:var(--muted);font-family:Georgia,serif;letter-spacing:.5px;
+  }
+  .half.left .folio{text-align:right;padding-right:40px}
+  .half.right .folio{text-align:left;padding-left:44px}
+  .content p{margin:0 0 .78em;text-align:justify;text-indent:.9em}
+  .content p.char{text-indent:0;padding-left:1.2em;text-indent:-1.2em;font-size:15.5px}
+  .content p.quote{text-align:center;font-style:italic;text-indent:0;color:var(--teal-2);margin:.9em 0 1.1em}
+  .content p.thought{font-style:italic;text-indent:0;padding-left:1.6em;color:#3d3a36;border-left:2px solid var(--teal-1);margin-left:.4em}
+  .content p.end{text-align:center;text-indent:0;margin-top:1.4em;color:var(--teal-2);font-weight:600;letter-spacing:2px}
+  .content p.credit{text-align:center;text-indent:0;font-size:13px;color:var(--muted);margin-top:.4em}
+  .content h2{
+    font-size:23px;font-weight:700;color:var(--teal-2);
+    text-align:center;margin:6px 0 22px;letter-spacing:-.3px;
+    padding-bottom:12px;position:relative;
+  }
+  .content h2::after{
+    content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:56px;height:2px;background:var(--teal-1);
+  }
+  .content h2.first{margin-top:0}
+
+  /* measurement helper (off-screen, same metrics as .content) */
+  #measure.content{
+    position:absolute;left:-99999px;top:0;right:auto;bottom:auto;
+    width:336px;height:auto;visibility:hidden;
+  }
+
+  /* ---------- cover ---------- */
+  .cover{
+    position:absolute;inset:0;border-radius:4px 10px 10px 4px;
+    background:
+      radial-gradient(120% 80% at 20% 10%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(160deg,#16A3A2 0%,#0E7C7B 45%,#0A5E5F 100%);
+    color:#F4EED9;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:70px 46px 56px;text-align:center;
+    box-shadow:inset 14px 0 18px -10px rgba(0,0,0,.35), inset -2px 0 0 rgba(255,255,255,.08);
+    cursor:pointer;
+  }
+  .cover::before{ /* spine ridge */
+    content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
+    background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.06));
+    border-radius:4px 0 0 4px;
+  }
+  .cover .frame{
+    position:absolute;inset:22px;border:1.5px solid rgba(233,217,166,.55);border-radius:6px;pointer-events:none;
+  }
+  .cover .top{font-size:13px;letter-spacing:6px;color:var(--gold);margin-top:8px}
+  .cover .title{font-size:78px;font-weight:900;letter-spacing:14px;padding-left:14px;line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .cover .orig{font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--gold);margin-top:14px;letter-spacing:.5px}
+  .cover .divider{width:90px;height:1px;background:var(--gold);opacity:.8;margin:26px auto}
+  .cover .author{font-size:17px;letter-spacing:2px}
+  .cover .sub{font-size:13px;letter-spacing:1px;opacity:.85;margin-top:8px}
+  .cover .bottom{font-size:12px;letter-spacing:3px;color:var(--gold);opacity:.9}
+  .cover .emblem{
+    width:74px;height:74px;border-radius:50%;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--gold);
+    margin-top:6px;
+  }
+
+  /* ---------- controls ---------- */
+  #controls{
+    margin-top:26px;display:flex;align-items:center;gap:18px;color:#E9F6F4;
+    font-size:14px;
+  }
+  #controls button{
+    background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(233,217,166,.45);
+    width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;
+    transition:background .2s, transform .15s;
+  }
+  #controls button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+  #controls button:active:not(:disabled){transform:scale(.94)}
+  #controls button:disabled{opacity:.3;cursor:default}
+  #pageinfo{min-width:120px;text-align:center;letter-spacing:1px;font-variant-numeric:tabular-nums}
+  #bar{
+    width:min(560px,80vw);height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:18px;overflow:hidden;
+  }
+  #barfill{height:100%;width:0;background:var(--gold);transition:width .45s ease}
+  #hint{margin-top:12px;font-size:12px;opacity:.7;letter-spacing:.5px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div id="wrap">
+<div id="stage">
+  <div class="book" id="book">
+    <div class="half left" id="baseL"></div>
+    <div class="half right" id="baseR"></div>
+  </div>
+  <div class="leaf fwd hidden" id="leaf">
+    <div class="face front" id="leafFront"></div>
+    <div class="face back" id="leafBack"></div>
+  </div>
+</div>
+</div>
+
+<div id="controls">
+  <button id="prev" aria-label="이전 페이지">&#8249;</button>
+  <div id="pageinfo">표지</div>
+  <button id="next" aria-label="다음 페이지">&#8250;</button>
+</div>
+<div id="bar"><div id="barfill"></div></div>
+<div id="hint">← → 키 · 화면 스와이프로 넘길 수 있어요</div>
+
+<div id="measure" class="content"></div>
+
+<script src="books/metamorphosis.js"></script>
+<script>
+/* ============ CONTENT (원문 그대로, 축약 재구성본) ============ */
+const BLOCKS = BOOK.blocks;
+
+/* ============ PAGINATION ============ */
+const PAGE_H_CONTENT = 620 - 54 - 62;     // .content box height
+const measureEl = document.getElementById('measure');
+
+function blockEl(b){
+  const el = document.createElement(
+    b.t === 'h' ? 'h2' : 'p'
+  );
+  if (b.t === 'h') el.textContent = b.x;
+  else {
+    el.textContent = b.x;
+    if (b.cont) el.style.textIndent = '0';
+    if (b.t === 'char') el.className = 'char';
+    else if (b.t === 'quote') el.className = 'quote';
+    else if (b.t === 'thought') el.className = 'thought';
+    else if (b.t === 'end') el.className = 'end';
+    else if (b.t === 'credit') el.className = 'credit';
+  }
+  return el;
+}
+function heightOf(list){
+  measureEl.innerHTML = '';
+  list.forEach(b => measureEl.appendChild(blockEl(b)));
+  return measureEl.offsetHeight;
+}
+function splitSentences(text){
+  const parts = text.match(/[^.!?]+[.!?]+["”’']?\s*|[^.!?]+$/g) || [text];
+  return parts.map(s => s.trim()).filter(Boolean);
+}
+function paginate(){
+  const pages = [];
+  let cur = [];
+  const fits = list => heightOf(list) <= PAGE_H_CONTENT;
+  const flush = () => { if (cur.length) { pages.push(cur); cur = []; } };
+  BLOCKS.forEach(b => {
+    if (fits([...cur, b])) { cur.push(b); return; }
+    if (b.t === 'p') {
+      // long paragraph: let it run on across pages, sentence by sentence
+      let first = true;
+      splitSentences(b.x).forEach(s => {
+        const sb = {t: 'p', x: s, cont: !first};
+        first = false;
+        if (fits([...cur, sb])) { cur.push(sb); return; }
+        flush();
+        cur.push(sb);
+      });
+      return;
+    }
+    flush();
+    cur.push(b);
+  });
+  flush();
+  return pages;
+}
+
+/* ============ BOOK MODEL ============
+   pages: [cover, ...content pages, backCover]
+   sheet j: front = pages[2j], back = pages[2j+1]
+   spread t (0..S): left = t>0 ? back[t-1] : blank, right = t<S ? front[t] : blank
+*/
+let pageList = [];      // rendered page descriptors (array of block lists) incl. cover/back
+let S = 0;
+let t = 0;              // current spread index
+let busy = false;
+
+function makeFace(blocks, num, side, isCover, isBack){
+  const wrap = document.createElement('div');
+  wrap.className = 'fill';
+  if (isCover) return buildCover(wrap);
+  if (isBack) return buildBackCover(wrap);
+  const c = document.createElement('div');
+  c.className = 'content';
+  blocks.forEach((b, i) => {
+    const el = blockEl(b);
+    if (b.t === 'h' && i === 0) el.className = 'first';
+    c.appendChild(el);
+  });
+  const f = document.createElement('div');
+  f.className = 'folio';
+  f.textContent = num;
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:absolute;inset:0';
+  holder.appendChild(c);
+  holder.appendChild(f);
+  return holder;
+}
+function buildCover(){
+  const d = document.createElement('div');
+  d.className = 'cover';
+  d.innerHTML = `
+    <div class="frame"></div>
+    <div class="top">${BOOK.author} 원작</div>
+    <div>
+      <div class="title">${BOOK.title}</div>
+      <div class="orig">${BOOK.orig}</div>
+    </div>
+    <div>
+      <div class="emblem">✦</div>
+      <div class="divider"></div>
+      <div class="author">${BOOK.author}</div>
+      <div class="sub">${BOOK.meta}</div>
+    </div>
+    <div class="bottom">${BOOK.bottom}</div>`;
+  return d;
+}
+function buildBackCover(){
+  const d = document.createElement('div');
+  d.className = 'cover';
+  d.style.borderRadius = '10px 4px 4px 10px';
+  d.innerHTML = `
+    <div class="frame"></div>
+    <div></div>
+    <div>
+      <div class="emblem" style="margin:0 auto">✦</div>
+      <div class="divider"></div>
+      <div class="sub" style="font-size:14px;opacity:.9">${BOOK.backLine1}</div>
+      <div class="sub">${BOOK.backLine2}</div>
+    </div>
+    <div class="bottom">THE END</div>`;
+  return d;
+}
+
+/* sheet faces for the stacked leaves */
+function faceFor(idx){
+  // idx into pageList; returns DOM node
+  const p = pageList[idx];
+  if (!p || p.kind === 'blank') return document.createElement('div');
+  if (p.kind === 'cover') return makeFace(null, '', 'R', true, false);
+  if (p.kind === 'back')  return makeFace(null, '', 'L', false, true);
+  return makeFace(p.blocks, p.num, p.side, false, false);
+}
+
+/* render helpers for the base halves */
+function setHalf(side, idx){
+  const host = document.getElementById(side === 'L' ? 'baseL' : 'baseR');
+  host.innerHTML = '';
+  if (idx == null || idx < 0 || idx >= pageList.length) return;
+  host.appendChild(faceFor(idx));
+}
+
+/* page index for sheet j's front / back */
+const frontIdx = j => 2*j;
+const backIdx  = j => 2*j + 1;
+function leftIdx(spread){ return spread > 0 ? backIdx(spread-1) : null; }
+function rightIdx(spread){ return spread < S ? frontIdx(spread) : null; }
+
+function renderSpread(spread){
+  setHalf('L', leftIdx(spread));
+  setHalf('R', rightIdx(spread));
+  updateUI();
+}
+
+/* fill a leaf element (sheet) */
+function setLeaf(leaf, frontI, backI, dir){
+  document.getElementById('leafFront').innerHTML = '';
+  document.getElementById('leafBack').innerHTML = '';
+  document.getElementById('leafFront').appendChild(faceFor(frontI));
+  document.getElementById('leafBack').appendChild(faceFor(backI));
+  leaf.className = 'leaf ' + dir;
+}
+
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DURATION = reduceMotion ? 1 : 900;
+
+function next(){
+  if (busy || t >= S) return;
+  busy = true;
+  const sheet = t;                 // sheet turning from right to left
+  const leaf = document.getElementById('leaf');
+  // base under the leaf: right side becomes the next spread's right page
+  setHalf('R', rightIdx(t+1));
+  setLeaf(leaf, frontIdx(sheet), backIdx(sheet), 'fwd');
+  leaf.classList.remove('hidden');
+  const anim = leaf.animate(
+    [{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],
+    {duration:DURATION, easing:'cubic-bezier(.45,.05,.25,1)', fill:'forwards'}
+  );
+  anim.onfinish = () => {
+    t = t + 1;
+    renderSpread(t);
+    leaf.classList.add('hidden');
+    anim.cancel();
+    busy = false;
+  };
+}
+function prev(){
+  if (busy || t <= 0) return;
+  busy = true;
+  const sheet = t-1;               // sheet turning from left back to right
+  const leaf = document.getElementById('leaf');
+  // base under: left side becomes the previous spread's left page
+  setHalf('L', leftIdx(t-1));
+  // at rest the leaf lies on the left: its visible face is the back side
+  setLeaf(leaf, backIdx(sheet), frontIdx(sheet), 'bwd');
+  leaf.classList.remove('hidden');
+  const anim = leaf.animate(
+    [{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],
+    {duration:DURATION, easing:'cubic-bezier(.45,.05,.25,1)', fill:'forwards'}
+  );
+  anim.onfinish = () => {
+    t = t - 1;
+    renderSpread(t);
+    leaf.classList.add('hidden');
+    anim.cancel();
+    busy = false;
+  };
+}
+
+/* UI */
+function currentLabel(){
+  if (t === 0) return '표지';
+  if (t === S) return '뒤표지';
+  const l = pageList[backIdx(t-1)], r = pageList[frontIdx(t)];
+  const nums = [];
+  if (l && l.num) nums.push(l.num);
+  if (r && r.num) nums.push(r.num);
+  return nums.length ? nums.join(' – ') + ' / ' + CONTENT_COUNT : '';
+}
+let CONTENT_COUNT = 0;
+function updateUI(){
+  document.getElementById('pageinfo').textContent = currentLabel();
+  document.getElementById('prev').disabled = t <= 0 || busy;
+  document.getElementById('next').disabled = t >= S || busy;
+  const pct = S ? (t / S) * 100 : 0;
+  document.getElementById('barfill').style.width = pct + '%';
+}
+
+/* input */
+document.getElementById('next').addEventListener('click', next);
+document.getElementById('prev').addEventListener('click', prev);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft'  || e.key === 'PageUp') { e.preventDefault(); prev(); }
+});
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+  touchX = null;
+});
+document.getElementById('book').addEventListener('click', e => {
+  if (t === 0) { next(); return; }
+  const r = e.currentTarget.getBoundingClientRect();
+  (e.clientX - r.left > r.width / 2) ? next() : prev();
+});
+
+/* scale stage to fit viewport */
+function fit(){
+  const stage = document.getElementById('stage');
+  const wrap = document.getElementById('wrap');
+  const maxW = Math.min(window.innerWidth * 0.94, 920);
+  const maxH = window.innerHeight * 0.66;
+  const s = Math.min(maxW / 840, maxH / 620, 1.15);
+  stage.style.transform = `scale(${s})`;
+  wrap.style.width = (840 * s) + 'px';
+  wrap.style.height = (620 * s) + 'px';
+}
+window.addEventListener('resize', fit);
+
+/* build */
+function build(){
+  const contentPages = paginate();
+  CONTENT_COUNT = contentPages.length;
+  pageList = [{kind:'cover'}];
+  contentPages.forEach((blocks, i) => pageList.push({kind:'text', blocks, num: i + 1}));
+  pageList.push({kind:'back'});
+  // every sheet needs two faces; the back cover must sit on a back face,
+  // so an odd count gets a blank page inserted just before the back cover
+  if (pageList.length % 2 === 1) pageList.splice(pageList.length - 1, 0, {kind:'blank'});
+  S = pageList.length / 2;
+  fit();
+  renderSpread(0);
+}
+document.getElementById('docTitle').textContent = BOOK.title + ' — 교실 서가';
+document.fonts && document.fonts.ready ? document.fonts.ready.then(build) : build();
+</script>
+</body>
+</html>
