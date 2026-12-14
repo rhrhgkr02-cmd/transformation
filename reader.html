@@ -92,6 +92,7 @@
   .content p.quote{text-align:center;font-style:italic;text-indent:0;color:var(--teal-2);margin:.9em 0 1.1em}
   .content p.thought{font-style:italic;text-indent:0;padding-left:1.6em;color:#3d3a36;border-left:2px solid var(--teal-1);margin-left:.4em}
   .content p.end{text-align:center;text-indent:0;margin-top:1.4em;color:var(--teal-2);font-weight:600;letter-spacing:2px}
+  .content p.center{text-align:center;text-indent:0;margin:0 0 .3em}
   .content p.credit{text-align:center;text-indent:0;font-size:13px;color:var(--muted);margin-top:.4em}
   .content h2{
     font-size:23px;font-weight:700;color:var(--teal-2);
@@ -161,6 +162,47 @@
     width:min(560px,80vw);height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:18px;overflow:hidden;
   }
   #barfill{height:100%;width:0;background:var(--gold);transition:width .45s ease}
+  /* ---------- worksheet (독후활동) blocks ---------- */
+  .content p.act{text-indent:0;margin:14px 0 6px;padding:5px 10px;border-radius:4px;background:var(--teal-1);color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;text-align:left}
+  .content p.wsec{text-indent:0;margin:10px 0 4px;font-size:13px;color:var(--teal-2);font-weight:700;border-bottom:1px solid #cfe3e1;padding-bottom:3px}
+  .content p.q{text-indent:0;margin:10px 0 2px;font-weight:700;color:var(--ink);font-size:15px;line-height:1.7}
+  .content p.scene{text-indent:0;margin:10px 0 2px;font-weight:700;color:var(--teal-2);font-size:15px}
+  .content p.hint{text-indent:0;margin:0 0 4px;font-size:13px;color:var(--muted);line-height:1.6}
+  .ans{margin:2px 0 10px}
+  .ans textarea{width:100%;height:58px;resize:none;border:1px solid #bcd3d0;border-radius:6px;background:#fff;padding:6px 8px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .ans textarea:focus{outline:2px solid #7cc4bf;border-color:transparent}
+  .ans .cnt{text-align:right;font-size:11px;color:var(--muted);margin-top:2px;font-family:Georgia,serif}
+  .write{margin:4px 0 8px}
+  .write div{height:30px;border-bottom:1px dotted #9aa9a7}
+  table.ws{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:12px;line-height:1.5;table-layout:fixed}
+  table.ws th,table.ws td{border:1px solid #bcd3d0;padding:4px 5px;vertical-align:top;text-align:left;word-break:keep-all;min-height:22px}
+  table.ws th{background:#E3F1EF;color:var(--teal-2);font-weight:700}
+  .backbar{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;font-size:13px}
+  .backbar a{color:#E9F6F4;text-decoration:none;border:1px solid rgba(233,217,166,.55);border-radius:20px;padding:6px 14px;background:rgba(255,255,255,.08)}
+  .backbar a:hover{background:rgba(255,255,255,.2)}
+  .backbar .bt{color:#E9F6F4;opacity:.85;letter-spacing:1px}
+  .content p.warn{text-indent:0;margin:0 0 12px;padding:7px 9px;background:#FFF3D6;border:1px solid #E7C98A;border-radius:6px;color:#7A2A17;font-weight:700;font-size:14px;line-height:1.6}
+  .content p.sumch{text-indent:0;margin:14px 0 4px;color:#fff;background:var(--teal-1);border-radius:4px;padding:4px 9px;font-size:13px;font-weight:700}
+  .content p.sumq{text-indent:0;margin:8px 0 2px;font-weight:700;font-size:14px;line-height:1.6}
+  .content p.suma{text-indent:0;margin:0 0 6px;padding-left:10px;border-left:3px solid var(--teal-1);white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink)}
+  .content p.suma.empty{color:var(--muted);font-style:italic}
+  #tools{display:flex;gap:10px;margin-top:12px}
+  .tbtn{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(233,217,166,.45);border-radius:20px;padding:7px 16px;cursor:pointer}
+  .tbtn:hover{background:rgba(255,255,255,.22)}
+  #copybox{width:min(520px,86vw);height:110px;margin-top:10px;font-size:13px;border-radius:6px;padding:8px;resize:vertical}
+  body.focus #hint,body.focus #tools,body.focus #copybox,body.focus #bar,body.focus #controls{display:none}
+  .backbar .rt{display:flex;align-items:center;gap:14px}
+  .backbar #btnFocus{background:#E9D9A6;color:#0A3F40;font-weight:700;font-size:14px;border:none;border-radius:20px;padding:8px 16px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  .backbar #btnFocus:hover{background:#F4E8BF}
+  body.focus{display:block;overflow:auto;min-height:100vh;padding:58px 0 84px}
+  body.focus #wrap{margin:0 auto}
+  body.focus .backbar{position:fixed}
+  #zoombar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(6,63,65,.9);color:#E9F6F4;padding:8px 18px;border-radius:24px;font-size:13px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  #zoombar.hidden{display:none !important}
+  #zoom{width:min(260px,50vw);accent-color:#E9D9A6}
+  #zoomlbl{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0A3F40;color:#F4EED9;padding:9px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+  #toast.show{opacity:1}
   #hint{margin-top:12px;font-size:12px;opacity:.7;letter-spacing:.5px}
   .hidden{display:none !important}
 </style>
@@ -180,6 +222,7 @@
 </div>
 </div>
 
+<div class="backbar"><a href="index.html">← 서가로 돌아가기</a><div class="rt"><span class="bt" id="bookName"></span><button id="btnFocus" class="tbtn">책만 크게 보기</button></div></div>
 <div id="controls">
   <button id="prev" aria-label="이전 페이지">&#8249;</button>
   <div id="pageinfo">표지</div>
@@ -187,32 +230,100 @@
 </div>
 <div id="bar"><div id="barfill"></div></div>
 <div id="hint">← → 키 · 화면 스와이프로 넘길 수 있어요</div>
+<div id="tools"><button id="btnSum" class="tbtn">답 모음 보기</button><button id="btnCopy" class="tbtn">질문·답 복사</button></div>
+<textarea id="copybox" class="hidden" readonly></textarea>
+<div id="toast"></div>
+<div id="zoombar" class="hidden"><span>🔍</span><input type="range" id="zoom" min="50" max="250" step="10" value="100" aria-label="확대 정도"><span id="zoomlbl">100%</span></div>
 
 <div id="measure" class="content"></div>
 
-<script src="books/metamorphosis.js"></script>
 <script>
-/* ============ CONTENT (원문 그대로, 축약 재구성본) ============ */
-const BLOCKS = BOOK.blocks;
-
+/* load the book chosen in ?book=… then start the reader */
+const BOOK_ID = (new URLSearchParams(location.search).get('book') || 'metamorphosis').replace(/[^a-z0-9-]/gi, '');
+const _s = document.createElement('script');
+_s.src = 'books/' + BOOK_ID + '.js';
+_s.onload = () => window.startReader();
+_s.onerror = () => { document.body.innerHTML = '<p style="padding:40px;color:#fff;font-family:serif">책을 찾을 수 없습니다.</p>'; };
+document.head.appendChild(_s);
+</script>
+<script>
 /* ============ PAGINATION ============ */
 const PAGE_H_CONTENT = 620 - 54 - 62;     // .content box height
 const measureEl = document.getElementById('measure');
+const answers = {};                        // typed answers: kept while reading, lost when the page is left
+let CONTENT_COUNT = 0, SUM_START = -1;
+let pageList = [];                         // [cover, text pages..., summary pages..., back (, blank)]
+let S = 0, t = 0, busy = false;
+
+/* give every answer box a key, and remember its question and chapter */
+function assignKeys(list, bookId){
+  let n = 0, ch = '', lastQ = '';
+  const walk = items => items.forEach(b => {
+    if (b.t === 'group') { walk(b.items); return; }
+    if (b.t === 'h' && /^\d+장/.test(b.x)) ch = b.x;
+    if (b.t === 'q' || b.t === 'scene') lastQ = b.x;
+    if (b.t === 'input') { b.key = bookId + '-' + (++n); b.q = lastQ; b.ch = ch; }
+  });
+  walk(list);
+}
+function collectQA(){
+  const out = [];
+  const walk = items => items.forEach(b => {
+    if (b.t === 'group') walk(b.items);
+    else if (b.t === 'input') out.push({ch: b.ch, q: b.q, a: (answers[b.key] || '').trim()});
+  });
+  walk(BOOK.blocks);
+  return out;
+}
 
 function blockEl(b){
-  const el = document.createElement(
-    b.t === 'h' ? 'h2' : 'p'
-  );
-  if (b.t === 'h') el.textContent = b.x;
-  else {
-    el.textContent = b.x;
-    if (b.cont) el.style.textIndent = '0';
-    if (b.t === 'char') el.className = 'char';
-    else if (b.t === 'quote') el.className = 'quote';
-    else if (b.t === 'thought') el.className = 'thought';
-    else if (b.t === 'end') el.className = 'end';
-    else if (b.t === 'credit') el.className = 'credit';
+  if (b.t === 'group') {
+    const g = document.createElement('div');
+    g.className = 'grp';
+    b.items.forEach(it => g.appendChild(blockEl(it)));
+    return g;
   }
+  if (b.t === 'input') {
+    const box = document.createElement('div');
+    box.className = 'ans';
+    const ta = document.createElement('textarea');
+    ta.maxLength = b.max || 200;
+    ta.rows = 2;
+    ta.placeholder = '여기에 답을 써 보세요';
+    ta.value = answers[b.key] || '';
+    const cnt = document.createElement('div');
+    cnt.className = 'cnt';
+    const show = () => { cnt.textContent = ta.value.length + ' / ' + ta.maxLength; };
+    ta.addEventListener('input', () => { answers[b.key] = ta.value; show(); });
+    show();
+    box.appendChild(ta);
+    box.appendChild(cnt);
+    return box;
+  }
+  if (b.t === 'table') {
+    const tb = document.createElement('table');
+    tb.className = 'ws';
+    b.rows.forEach((r, ri) => {
+      const tr = document.createElement('tr');
+      r.forEach(c => {
+        const td = document.createElement(ri === 0 ? 'th' : 'td');
+        td.textContent = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    return tb;
+  }
+  if (b.t === 'sumtitle') { const h = document.createElement('h2'); h.textContent = b.x; return h; }
+  const el = document.createElement(b.t === 'h' ? 'h2' : 'p');
+  el.textContent = b.x;
+  if (b.t === 'h') return el;
+  if (b.cont) el.style.textIndent = '0';
+  const cls = {char:'char', quote:'quote', thought:'thought', end:'end', credit:'credit', center:'center',
+               act:'act', wsec:'wsec', q:'q', scene:'scene', hint:'hint',
+               warn:'warn', sumch:'sumch', sumq:'sumq', suma:'suma'}[b.t];
+  if (cls) el.className = cls;
+  if (b.t === 'suma' && b.empty) el.classList.add('empty');
   return el;
 }
 function heightOf(list){
@@ -224,15 +335,36 @@ function splitSentences(text){
   const parts = text.match(/[^.!?]+[.!?]+["”’']?\s*|[^.!?]+$/g) || [text];
   return parts.map(s => s.trim()).filter(Boolean);
 }
-function paginate(){
+/* greedy pagination: a question stays with its answer box; a chapter starts a new page */
+function paginate(list){
   const pages = [];
   let cur = [];
-  const fits = list => heightOf(list) <= PAGE_H_CONTENT;
+  const fits = l => heightOf(l) <= PAGE_H_CONTENT;
   const flush = () => { if (cur.length) { pages.push(cur); cur = []; } };
-  BLOCKS.forEach(b => {
+  const place = b => {
+    if (b.t === 'group') {
+      if (fits([...cur, b])) { cur.push(b); return; }
+      flush();
+      if (fits([b])) { cur.push(b); return; }
+      b.items.forEach(place);            // too tall for one page: place its parts one by one
+      return;
+    }
+    if (b.t === 'h' && cur.length) flush();
     if (fits([...cur, b])) { cur.push(b); return; }
+    if (b.t === 'table') {
+      const head = b.rows[0];
+      let part = [head];
+      flush();
+      b.rows.slice(1).forEach(r => {
+        if (fits([...cur, {t:'table', rows:[...part, r]}])) { part.push(r); return; }
+        cur.push({t:'table', rows:part});
+        flush();
+        part = [head, r];
+      });
+      cur.push({t:'table', rows:part});
+      return;
+    }
     if (b.t === 'p') {
-      // long paragraph: let it run on across pages, sentence by sentence
       let first = true;
       splitSentences(b.x).forEach(s => {
         const sb = {t: 'p', x: s, cont: !first};
@@ -245,26 +377,85 @@ function paginate(){
     }
     flush();
     cur.push(b);
-  });
+  };
+  list.forEach(place);
   flush();
   return pages;
 }
 
-/* ============ BOOK MODEL ============
-   pages: [cover, ...content pages, backCover]
-   sheet j: front = pages[2j], back = pages[2j+1]
-   spread t (0..S): left = t>0 ? back[t-1] : blank, right = t<S ? front[t] : blank
-*/
-let pageList = [];      // rendered page descriptors (array of block lists) incl. cover/back
-let S = 0;
-let t = 0;              // current spread index
-let busy = false;
+/* ============ SUMMARY OF ANSWERS (end of book) ============ */
+function summaryBlocks(){
+  const out = [
+    {t:'sumtitle', x:'독후활동 답 모음'},
+    {t:'warn', x:'⚠ 서가로 돌아가면 아래 글은 모두 없어져요. 필요하면 [질문·답 복사]로 저장해 두세요.'}
+  ];
+  const qa = collectQA();
+  if (!qa.length) { out.push({t:'hint', x:'아직 입력한 답이 없어요.'}); return out; }
+  let lastCh = null;
+  qa.forEach(it => {
+    if (it.ch !== lastCh) { out.push({t:'sumch', x: it.ch || '독후활동'}); lastCh = it.ch; }
+    out.push({t:'sumq', x: it.q || '질문'});
+    out.push({t:'suma', x: it.a || '(답하지 않음)', empty: !it.a});
+  });
+  return out;
+}
+/* rebuild the summary pages from the current answers; they sit just before the back cover */
+function refreshSummary(){
+  if (SUM_START < 0) return;
+  const sum = paginate(summaryBlocks()).map(blocks => ({kind:'text', blocks, num:''}));
+  pageList = pageList.slice(0, SUM_START).concat(sum, [{kind:'back'}]);
+  if (pageList.length % 2 === 1) pageList.splice(pageList.length - 1, 0, {kind:'blank'});
+  S = pageList.length / 2;
+  if (t > S) t = S;
+}
+function buildCopy(){
+  const lines = [BOOK.title + ' — 독후활동 답 모음', ''];
+  let lastCh = null;
+  collectQA().forEach(it => {
+    if (it.ch !== lastCh) { lines.push('[' + (it.ch || '독후활동') + ']'); lastCh = it.ch; }
+    lines.push('Q. ' + it.q);
+    lines.push('A. ' + (it.a || '(답하지 않음)'));
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+let toastTimer = null;
+function flash(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+function copyText(){
+  const txt = buildCopy();
+  const fallback = () => {
+    const box = document.getElementById('copybox');
+    box.value = txt;
+    box.classList.remove('hidden');
+    box.focus(); box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    flash(ok ? '복사했어요' : '아래 칸의 글을 선택해서 복사하세요');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => flash('복사했어요'), fallback);
+  } else fallback();
+}
+function jumpToSummary(){
+  if (busy || SUM_START < 0) return;
+  refreshSummary();
+  t = Math.ceil(SUM_START / 2);
+  renderSpread(t);
+}
 
+/* ============ BOOK MODEL ============
+   sheet j: front = pageList[2j], back = pageList[2j+1]
+   spread t: left = t>0 ? back[t-1] : blank, right = t<S ? front[t] : blank
+*/
 function makeFace(blocks, num, side, isCover, isBack){
-  const wrap = document.createElement('div');
-  wrap.className = 'fill';
-  if (isCover) return buildCover(wrap);
-  if (isBack) return buildBackCover(wrap);
+  if (isCover) return buildCover();
+  if (isBack) return buildBackCover();
   const c = document.createElement('div');
   c.className = 'content';
   blocks.forEach((b, i) => {
@@ -274,21 +465,32 @@ function makeFace(blocks, num, side, isCover, isBack){
   });
   const f = document.createElement('div');
   f.className = 'folio';
-  f.textContent = num;
+  f.textContent = num == null ? '' : num;
   const holder = document.createElement('div');
   holder.style.cssText = 'position:absolute;inset:0';
   holder.appendChild(c);
   holder.appendChild(f);
   return holder;
 }
+function applyCover(d){
+  const c = BOOK.cover || {};
+  d.style.background = `radial-gradient(120% 80% at 20% 10%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 55%), linear-gradient(160deg, ${c.top || '#16A3A2'} 0%, ${c.mid || '#0E7C7B'} 45%, ${c.bottom || '#0A5E5F'} 100%)`;
+}
+function titleStyle(){
+  const n = BOOK.title.length;
+  const fs = n <= 3 ? 78 : n <= 4 ? 60 : n <= 6 ? 44 : 36;
+  const ls = n <= 3 ? 14 : 3;
+  return `font-size:${fs}px;letter-spacing:${ls}px;padding-left:${ls}px`;
+}
 function buildCover(){
   const d = document.createElement('div');
   d.className = 'cover';
+  applyCover(d);
   d.innerHTML = `
     <div class="frame"></div>
     <div class="top">${BOOK.author} 원작</div>
     <div>
-      <div class="title">${BOOK.title}</div>
+      <div class="title" style="${titleStyle()}">${BOOK.title}</div>
       <div class="orig">${BOOK.orig}</div>
     </div>
     <div>
@@ -303,6 +505,7 @@ function buildCover(){
 function buildBackCover(){
   const d = document.createElement('div');
   d.className = 'cover';
+  applyCover(d);
   d.style.borderRadius = '10px 4px 4px 10px';
   d.innerHTML = `
     <div class="frame"></div>
@@ -316,38 +519,28 @@ function buildBackCover(){
     <div class="bottom">THE END</div>`;
   return d;
 }
-
-/* sheet faces for the stacked leaves */
 function faceFor(idx){
-  // idx into pageList; returns DOM node
   const p = pageList[idx];
   if (!p || p.kind === 'blank') return document.createElement('div');
-  if (p.kind === 'cover') return makeFace(null, '', 'R', true, false);
-  if (p.kind === 'back')  return makeFace(null, '', 'L', false, true);
-  return makeFace(p.blocks, p.num, p.side, false, false);
+  if (p.kind === 'cover') return buildCover();
+  if (p.kind === 'back')  return buildBackCover();
+  return makeFace(p.blocks, p.num);
 }
-
-/* render helpers for the base halves */
 function setHalf(side, idx){
   const host = document.getElementById(side === 'L' ? 'baseL' : 'baseR');
   host.innerHTML = '';
   if (idx == null || idx < 0 || idx >= pageList.length) return;
   host.appendChild(faceFor(idx));
 }
-
-/* page index for sheet j's front / back */
 const frontIdx = j => 2*j;
 const backIdx  = j => 2*j + 1;
 function leftIdx(spread){ return spread > 0 ? backIdx(spread-1) : null; }
 function rightIdx(spread){ return spread < S ? frontIdx(spread) : null; }
-
 function renderSpread(spread){
   setHalf('L', leftIdx(spread));
   setHalf('R', rightIdx(spread));
   updateUI();
 }
-
-/* fill a leaf element (sheet) */
 function setLeaf(leaf, frontI, backI, dir){
   document.getElementById('leafFront').innerHTML = '';
   document.getElementById('leafBack').innerHTML = '';
@@ -360,11 +553,13 @@ const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-mo
 const DURATION = reduceMotion ? 1 : 900;
 
 function next(){
-  if (busy || t >= S) return;
+  if (busy) return;
+  refreshSummary();
+  renderSpread(t);
+  if (t >= S) return;
   busy = true;
-  const sheet = t;                 // sheet turning from right to left
+  const sheet = t;
   const leaf = document.getElementById('leaf');
-  // base under the leaf: right side becomes the next spread's right page
   setHalf('R', rightIdx(t+1));
   setLeaf(leaf, frontIdx(sheet), backIdx(sheet), 'fwd');
   leaf.classList.remove('hidden');
@@ -374,20 +569,18 @@ function next(){
   );
   anim.onfinish = () => {
     t = t + 1;
+    busy = false;
     renderSpread(t);
     leaf.classList.add('hidden');
     anim.cancel();
-    busy = false;
   };
 }
 function prev(){
   if (busy || t <= 0) return;
   busy = true;
-  const sheet = t-1;               // sheet turning from left back to right
+  const sheet = t-1;
   const leaf = document.getElementById('leaf');
-  // base under: left side becomes the previous spread's left page
   setHalf('L', leftIdx(t-1));
-  // at rest the leaf lies on the left: its visible face is the back side
   setLeaf(leaf, backIdx(sheet), frontIdx(sheet), 'bwd');
   leaf.classList.remove('hidden');
   const anim = leaf.animate(
@@ -396,24 +589,24 @@ function prev(){
   );
   anim.onfinish = () => {
     t = t - 1;
+    busy = false;
     renderSpread(t);
     leaf.classList.add('hidden');
     anim.cancel();
-    busy = false;
   };
 }
 
-/* UI */
 function currentLabel(){
   if (t === 0) return '표지';
   if (t === S) return '뒤표지';
   const l = pageList[backIdx(t-1)], r = pageList[frontIdx(t)];
+  const isSum = p => p && p.kind === 'text' && p.num === '';
+  if (isSum(l) || isSum(r)) return '답 모음';
   const nums = [];
   if (l && l.num) nums.push(l.num);
   if (r && r.num) nums.push(r.num);
   return nums.length ? nums.join(' – ') + ' / ' + CONTENT_COUNT : '';
 }
-let CONTENT_COUNT = 0;
 function updateUI(){
   document.getElementById('pageinfo').textContent = currentLabel();
   document.getElementById('prev').disabled = t <= 0 || busy;
@@ -425,12 +618,16 @@ function updateUI(){
 /* input */
 document.getElementById('next').addEventListener('click', next);
 document.getElementById('prev').addEventListener('click', prev);
+document.getElementById('btnSum').addEventListener('click', jumpToSummary);
+document.getElementById('btnCopy').addEventListener('click', copyText);
 document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('textarea')) return;
+  if (e.target.tagName === 'INPUT') return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
   if (e.key === 'ArrowLeft'  || e.key === 'PageUp') { e.preventDefault(); prev(); }
 });
 let touchX = null;
-document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchstart', e => { touchX = e.target.closest && e.target.closest('textarea') ? null : e.touches[0].clientX; }, {passive:true});
 document.addEventListener('touchend', e => {
   if (touchX == null) return;
   const dx = e.changedTouches[0].clientX - touchX;
@@ -438,40 +635,65 @@ document.addEventListener('touchend', e => {
   touchX = null;
 });
 document.getElementById('book').addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('textarea')) return;
   if (t === 0) { next(); return; }
   const r = e.currentTarget.getBoundingClientRect();
   (e.clientX - r.left > r.width / 2) ? next() : prev();
 });
 
-/* scale stage to fit viewport */
+let focusMode = false;   // "책만 크게 보기": book fills the screen, extra buttons hidden
+let zoomLevel = 1;       // magnifier level in focus mode (0.5 – 2.5)
 function fit(){
   const stage = document.getElementById('stage');
   const wrap = document.getElementById('wrap');
-  const maxW = Math.min(window.innerWidth * 0.94, 920);
-  const maxH = window.innerHeight * 0.66;
-  const s = Math.min(maxW / 840, maxH / 620, 1.15);
+  const maxW = focusMode ? window.innerWidth * 0.98 : Math.min(window.innerWidth * 0.94, 920);
+  const maxH = focusMode ? window.innerHeight - 80 : window.innerHeight * 0.66;
+  const base = Math.min(maxW / 840, maxH / 620, focusMode ? 4 : 1.15);
+  const s = focusMode ? base * zoomLevel : base;
   stage.style.transform = `scale(${s})`;
   wrap.style.width = (840 * s) + 'px';
   wrap.style.height = (620 * s) + 'px';
 }
 window.addEventListener('resize', fit);
+function setFocus(on){
+  focusMode = on;
+  zoomLevel = 1;
+  document.getElementById('zoom').value = 100;
+  document.getElementById('zoomlbl').textContent = '100%';
+  document.getElementById('zoombar').classList.toggle('hidden', !on);
+  document.body.classList.toggle('focus', on);
+  document.getElementById('btnFocus').textContent = on ? '원래 화면으로' : '책만 크게 보기';
+  fit();
+}
+document.getElementById('btnFocus').addEventListener('click', () => setFocus(!focusMode));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && focusMode) setFocus(false); });
+document.getElementById('zoom').addEventListener('input', e => {
+  zoomLevel = Number(e.target.value) / 100;
+  document.getElementById('zoomlbl').textContent = e.target.value + '%';
+  fit();
+  // keep the middle of the book in view while zooming
+  const de = document.documentElement;
+  window.scrollTo((de.scrollWidth - window.innerWidth) / 2, (de.scrollHeight - window.innerHeight) / 2);
+});
 
-/* build */
 function build(){
-  const contentPages = paginate();
+  const contentPages = paginate(BOOK.blocks);
   CONTENT_COUNT = contentPages.length;
   pageList = [{kind:'cover'}];
   contentPages.forEach((blocks, i) => pageList.push({kind:'text', blocks, num: i + 1}));
+  SUM_START = pageList.length;
   pageList.push({kind:'back'});
-  // every sheet needs two faces; the back cover must sit on a back face,
-  // so an odd count gets a blank page inserted just before the back cover
-  if (pageList.length % 2 === 1) pageList.splice(pageList.length - 1, 0, {kind:'blank'});
-  S = pageList.length / 2;
+  refreshSummary();
   fit();
   renderSpread(0);
 }
-document.getElementById('docTitle').textContent = BOOK.title + ' — 교실 서가';
-document.fonts && document.fonts.ready ? document.fonts.ready.then(build) : build();
+window.startReader = () => {
+  document.getElementById('docTitle').textContent = BOOK.title + ' — 교실 서가';
+  document.getElementById('bookName').textContent = BOOK.title;
+  assignKeys(BOOK.blocks, BOOK.id);
+  document.fonts && document.fonts.ready ? document.fonts.ready.then(build) : build();
+};
+</script>
 </script>
 </body>
 </html>

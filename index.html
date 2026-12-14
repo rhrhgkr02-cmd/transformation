@@ -32,7 +32,7 @@
     box-shadow:0 14px 26px rgba(10,94,95,.25), inset 10px 0 14px -10px rgba(0,0,0,.35);
   }
   .cover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(233,217,166,.55);border-radius:4px}
-  .cover .t{font-size:34px;font-weight:900;letter-spacing:6px;margin-top:20px}
+  .cover .t{font-size:30px;font-weight:900;letter-spacing:3px;margin-top:20px;line-height:1.3;word-break:keep-all}
   .cover .o{font-family:Georgia,serif;font-style:italic;font-size:13px;color:#E9D9A6}
   .cover .a{font-size:13px;letter-spacing:1px;color:#E9D9A6;margin-bottom:12px}
   .info{margin-top:12px;text-align:center}
@@ -58,7 +58,7 @@
       a.className = 'book';
       a.href = 'reader.html?book=' + encodeURIComponent(b.id);
       a.innerHTML = `
-        <div class="cover">
+        <div class="cover" style="background:linear-gradient(160deg, ${b.cover.top} 0%, ${b.cover.mid} 45%, ${b.cover.bottom} 100%)">
           <div class="a">${b.author}</div>
           <div class="t">${b.title}</div>
           <div class="o">${b.orig || ''}</div>
